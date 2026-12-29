@@ -1,17 +1,40 @@
-# 🏦 Enterprise Banking Management System
+<div align="center">
 
-> Production-grade full-stack banking platform built with **Java 21**, **Spring Boot 3**, **Spring Security (JWT)**, **Spring Data JPA**, **PostgreSQL**, and **React**. Engineered for strict ACID guarantees, optimistic locking for concurrency control, permanent financial audit trails, and role-based access.
+# Enterprise Banking Management System
 
-![Status: Development](https://img.shields.io/badge/Status-DEVELOPMENT-amber.svg)
-![Java](https://img.shields.io/badge/Java-21-orange.svg)
-![Spring Boot](https://img.shields.io/badge/Spring%20Boot-3.3.4-brightgreen.svg)
-![PostgreSQL](https://img.shields.io/badge/PostgreSQL-16-blue.svg)
-![React](https://img.shields.io/badge/React-18%2B-cyan.svg)
-![Docker](https://img.shields.io/badge/Docker-Ready-2496ED.svg)
+**Full-stack banking platform · Java · Spring Boot · React**
+
+Customer banking workflows, administrative oversight, and transactional integrity.
+
+![Status](https://img.shields.io/badge/Status-In%20Development-amber?style=for-the-badge)
+![Java](https://img.shields.io/badge/Java-21-ED8B00?style=for-the-badge&logo=openjdk&logoColor=white)
+![Spring Boot](https://img.shields.io/badge/Spring%20Boot-3.3.4-6DB33F?style=for-the-badge&logo=springboot&logoColor=white)
+![PostgreSQL](https://img.shields.io/badge/PostgreSQL-16-4169E1?style=for-the-badge&logo=postgresql&logoColor=white)
+![React](https://img.shields.io/badge/React-18-61DAFB?style=for-the-badge&logo=react&logoColor=black)
+![Docker](https://img.shields.io/badge/Docker-Ready-2496ED?style=for-the-badge&logo=docker&logoColor=white)
+
+</div>
 
 ---
 
-## 📌 Project Overview
+## Table of contents
+
+- [Project overview](#project-overview)
+- [Key features](#key-features)
+- [Technology stack](#technology-stack)
+- [Backend architecture](#backend-architecture)
+- [Database design](#database-design)
+- [REST API documentation](#rest-api-documentation)
+- [Swagger / OpenAPI](#swagger--openapi)
+- [Environment variables](#environment-variables)
+- [Local setup](#local-setup)
+- [Docker deployment](#docker-deployment)
+- [Testing](#testing)
+- [Roadmap](#roadmap)
+
+---
+
+## Project overview
 
 The **Enterprise Banking Management System** is an end-to-end financial transaction platform built to handle core retail banking workflows. It provides separate portals for **Customers** (account balances, deposits, withdrawals, fund transfers, transaction histories with multi-criteria filtering) and **Administrators** (system-wide oversight, real-time metrics, customer audits, and instant account freezing/unfreezing).
 
@@ -24,9 +47,9 @@ The system enforces strict financial business rules:
 
 ---
 
-## 🚀 Key Features
+## Key features
 
-### 👤 Customer Capabilities
+### Customer portal
 - **Authentication**: Registration with auto-provisioned checking/savings accounts, secure JWT login, and session persistence.
 - **Account Dashboard**: Live balance tracking, account details, and real-time status monitoring (ACTIVE / FROZEN).
 - **Deposit Operations**: Funds deposit with instant balance updates and audit trail reference generation.
@@ -34,7 +57,7 @@ The system enforces strict financial business rules:
 - **Inter-Account Transfers**: ACID-compliant fund transfers between accounts with source/target account validation.
 - **Transaction History**: Filter by transaction type (`DEPOSIT`, `WITHDRAWAL`, `TRANSFER`), date ranges, and reference number search.
 
-### 🛡️ Administrator Operations
+### Administrator portal
 - **Executive Metrics**: High-level financial KPIs including Total Deposited Volume, Total Active Accounts, Customer Count, and System Volume.
 - **Account Oversight & Freezing**: Real-time control to freeze suspicious accounts or unfreeze cleared accounts, immediately preventing or re-enabling transactional capabilities.
 - **Customer Directory**: Paginated search across customer names, emails, and linked bank accounts.
@@ -42,7 +65,7 @@ The system enforces strict financial business rules:
 
 ---
 
-## 🛠️ Technology Stack
+## Technology stack
 
 | Layer | Technologies |
 |---|---|
@@ -57,7 +80,7 @@ The system enforces strict financial business rules:
 
 ---
 
-## 🏛️ Architecture & Clean Design Pattern
+## Backend architecture
 
 The backend follows the industry-standard clean layered architecture:
 
@@ -78,13 +101,13 @@ com.portfolio.banking/
 └── util/                   # Account number generators & helpers
 ```
 
-### 🔒 Concurrency & ACID Guarantees
+### Concurrency and transactions
 - Financial operations execute inside `@Transactional(isolation = Isolation.READ_COMMITTED)`.
 - The `Account` entity leverages `@Version private Long version;`. If two simultaneous requests attempt to debit or credit the same account concurrently, JPA detects the version conflict, aborts the second transaction, and throws an `OptimisticLockingFailureException`, which our `GlobalExceptionHandler` converts into a clean `409 CONFLICT` response rather than corrupting balances.
 
 ---
 
-## 🗄️ Database Design
+## Database design
 
 ```
 +--------------------+            +------------------------+
@@ -118,7 +141,7 @@ com.portfolio.banking/
 
 ---
 
-## 📡 REST API Documentation
+## REST API documentation
 
 ### Authentication (`/api/v1/auth`)
 | Method | Endpoint | Description | Auth Required |
@@ -150,7 +173,7 @@ com.portfolio.banking/
 
 ---
 
-## 📖 Swagger / OpenAPI Specification
+## Swagger / OpenAPI
 
 Once running locally, interactive OpenAPI documentation with "Try it out" capabilities is accessible at:
 ```
@@ -163,7 +186,7 @@ http://localhost:8080/v3/api-docs
 
 ---
 
-## ⚙️ Environment Variables
+## Environment variables
 
 Create an `.env` file or export the following variables:
 
@@ -179,7 +202,7 @@ Create an `.env` file or export the following variables:
 
 ---
 
-## 💻 Local Setup & Execution
+## Local setup
 
 ### Prerequisites
 - **Java 21 JDK**
@@ -217,7 +240,7 @@ Open your browser at `http://localhost:5173`.
 
 ---
 
-## 🐳 Docker Deployment
+## Docker deployment
 
 To spin up the entire production environment with PostgreSQL and Spring Boot:
 
@@ -229,7 +252,7 @@ This runs PostgreSQL on port `5432` and the Spring Boot backend on port `8080`.
 
 ---
 
-## 🧪 Testing
+## Testing
 
 Execute unit and integration tests verifying deposit logic, withdrawal protection, transfer concurrency, and account freezing:
 
@@ -250,16 +273,10 @@ Test suite coverage highlights:
 
 ---
 
-## 🔮 Future Improvements
+## Roadmap
 - Scheduled recurring transfers and standing orders
 - Two-Factor Authentication (2FA via TOTP / SMS OTP)
 - Statement generation in PDF format with digital signatures
 - Webhook notifications for credit/debit alerts
 
 ---
-
-## 👨‍💻 Author
-**Praveenkumar T**  
-- Portfolio: Coming Soon
-- GitHub: [githubUrl: ""](Coming Soon)
-- Live Demo: [liveUrl: ""](Coming Soon)
